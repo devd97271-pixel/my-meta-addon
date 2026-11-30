@@ -540,5 +540,27 @@ def jw_providers(title, tmdb_id, kind):
         return []
 
 
+# ---------------------------------------------------------------- stop YouTube for this run once the daily quota is used up
+_yt_search_orig = yt_search
+_YT_STATE = {"dead": False, "bad": 0}
+
+
+def yt_search(d, title, year, lang):
+    if _YT_STATE["dead"]:
+        TL.retry = True
+        return None
+    before = sum(1 for n in NOTES if n.startswith("YouTube search failed"))
+    res = _yt_search_orig(d, title, year, lang)
+    after = sum(1 for n in NOTES if n.startswith("YouTube search failed"))
+    if after > before:
+        _YT_STATE["bad"] += 1
+        if _YT_STATE["bad"] >= 3:
+            _YT_STATE["dead"] = True
+            note("YouTube stopped for this run (daily quota used up). Titles will be retried next run.")
+    elif res is not None:
+        _YT_STATE["bad"] = 0
+    return res
+
+
 if __name__ == "__main__":
     main()
