@@ -475,5 +475,70 @@ def main():
     log("Done:", len(results), "titles built")
 
 
+# ---------------------------------------------------------------- JustWatch v2: slow, safe, remembers results (overrides the older version above)
+_JW_LOCK = threading.Lock()
+_JW_STATE = {"last": 0.0, "bad": 0}
+_tmdb_providers_orig = tmdb_providers
+
+
+def tmdb_providers(d):
+    TL.date = (d.get("release_date") or d.get("first_air_date") or "")[:10]
+    return _tmdb_providers_orig(d)
+
+
+def jw_providers(title, tmdb_id, kind):
+    """Best effort. One request at a time, 1.5 s apart. Skips titles released in the last 30 days.
+    Failed lookups are retried on the next run; good answers are remembered for 7 days."""
+    cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 30 * 86400))
+    date = getattr(TL, "date", "")
+    if date and date > cutoff:
+        return []
+    ck = f"jw:{kind}:{tmdb_id}"
+    hit = CACHE.get(ck)
+    if hit and time.time() - hit["t"] < 7 * 86400:
+        return hit["n"]
+    with _JW_LOCK:
+        if COUNT["jw"] >= JW_LIMIT or _JW_STATE["bad"] >= 5:
+            TL.retry = True
+            return []
+        COUNT["jw"] += 1
+        for attempt in range(2):
+            wait = 1.5 - (time.time() - _JW_STATE["last"])
+            if wait > 0:
+                time.sleep(wait)
+            _JW_STATE["last"] = time.time()
+            try:
+                r = S.post(JW_URL, json={"query": JW_Q, "variables": {
+                    "country": COUNTRY, "language": "en", "q": title, "first": 8}}, timeout=40)
+                if r.status_code == 429:
+                    time.sleep(20)
+                    continue
+                r.raise_for_status()
+                j = r.json()
+                if j.get("errors") and not j.get("data"):
+                    raise RuntimeError(j["errors"][0].get("message", "JustWatch error"))
+                want = "MOVIE" if kind == "movie" else "SHOW"
+                names = []
+                for e in j["data"]["popularTitles"]["edges"]:
+                    n = e.get("node") or {}
+                    ext = ((n.get("content") or {}).get("externalIds") or {})
+                    if n.get("objectType") == want and str(ext.get("tmdbId")) == str(tmdb_id):
+                        for o in n.get("offers") or []:
+                            if o.get("monetizationType") in ("FLATRATE", "FREE", "ADS"):
+                                nm = (o.get("package") or {}).get("clearName")
+                                if nm and nm not in names:
+                                    names.append(nm)
+                        break
+                _JW_STATE["bad"] = 0
+                CACHE[ck] = {"t": time.time(), "n": names}
+                return names
+            except Exception as e:
+                note("JustWatch failed:", e)
+                break
+        _JW_STATE["bad"] += 1
+        TL.retry = True
+        return []
+
+
 if __name__ == "__main__":
     main()
