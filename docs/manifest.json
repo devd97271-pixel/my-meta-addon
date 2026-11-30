@@ -1,0 +1,27 @@
+{
+ "id": "community.india.meta",
+ "version": "1.0.498891",
+ "name": "India Meta (trailers, India rating, streaming)",
+ "description": "Meta addon: original-language trailers, India age rating, streaming platforms in India.",
+ "resources": [
+  {
+   "name": "meta",
+   "types": [
+    "movie",
+    "series"
+   ],
+   "idPrefixes": [
+    "tt",
+    "tmdb:"
+   ]
+  }
+ ],
+ "types": [
+  "movie",
+  "series"
+ ],
+ "catalogs": [],
+ "behaviorHints": {
+  "configurable": false
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "built_now": 348,
+ "with_trailer": 249,
+ "with_india_rating": 149,
+ "with_streaming": 130,
+ "youtube_searches": 80,
+ "justwatch_lookups": 107,
+ "notes": [
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql",
+  "JustWatch failed: 429 Client Error: Too Many Requests for url: https://apis.justwatch.com/graphql"
+ ]
+}
