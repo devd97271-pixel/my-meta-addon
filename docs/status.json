@@ -1,15 +1,9 @@
 {
- "built_now": 61,
- "with_trailer": 5,
- "with_india_rating": 12,
- "with_streaming": 10,
- "youtube_searches": 4,
- "justwatch_lookups": 3,
- "notes": [
-  "YouTube search failed: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/youtube/v3/search?part=snippet&q=The+Melody+of+Love+2026+official+trailer+Chinese&type=video&maxResults=10&videoEmbeddable=true&relevanceLanguage",
-  "YouTube search failed: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/youtube/v3/search?part=snippet&q=Sword+%26+Silence+2026+official+trailer+Korean&type=video&maxResults=10&videoEmbeddable=true&relevanceLanguage=k",
-  "YouTube search failed: 429 Client Error: Too Many Requests for url: https://www.googleapis.com/youtube/v3/search?part=snippet&q=Taming+the+Husband+2026+official+trailer+Chinese&type=video&maxResults=10&videoEmbeddable=true&relevanceLanguage",
-  "YouTube stopped for this run (daily quota used up). Titles will be retried next run.",
-  "YouTube stopped for this run (daily quota used up). Titles will be retried next run."
- ]
+ "built_now": 72,
+ "with_trailer": 41,
+ "with_india_rating": 19,
+ "with_streaming": 21,
+ "youtube_searches": 57,
+ "justwatch_lookups": 7,
+ "notes": []
 }
