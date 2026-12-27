@@ -1,9 +1,11 @@
 {
- "built_now": 165,
- "with_trailer": 140,
- "with_india_rating": 81,
- "with_streaming": 65,
- "youtube_searches": 5,
- "justwatch_lookups": 22,
- "notes": []
+ "built_now": 69,
+ "with_trailer": 56,
+ "with_india_rating": 22,
+ "with_streaming": 33,
+ "youtube_searches": 10,
+ "justwatch_lookups": 10,
+ "notes": [
+  "YouTube search failed: 400 Client Error: Bad Request for url: https://www.googleapis.com/youtube/v3/search?part=snippet&q=Jagun+Jagun+2+%28War+of+Warriors%29+2026+official+trailer&type=video&maxResults=10&videoEmbeddable=true&relevanceLangu"
+ ]
 }
